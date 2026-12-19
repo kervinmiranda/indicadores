@@ -1,7 +1,7 @@
 export const environment = {
   production: false,
-  idicatorsUrl:{
-    endpoint: 'https://mindicador.cl/api'
+  idicatorsUrl: {
+    endpoint: 'https://mindicador.cl/api',
   },
-  timeout: '2500'
+  timeout: '2500',
 };
