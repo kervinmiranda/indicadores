@@ -1,0 +1,24 @@
+<div class="container indicators-page">
+  <h1 class="indicators-title">Indicadores Económicos</h1>
+
+  <div class="row g-3">
+    @for (item of indicatorsService.values(); track item.codigo) {
+      <div class="col-12 col-sm-4 col-lg-3 col-xl-3">
+        <a
+          class="indicator-card"
+          [routerLink]="['/indicator-historical', item.codigo]"
+          [title]="item.codigo"
+        >
+          <h2>{{ item.nombre }}</h2>
+          <p
+            class="indicator-value"
+            [class.indicator-value-negative]="item.valor <= 0"
+          >
+            {{ item.valor | number: '1.1-2' : 'es-CL' }}
+          </p>
+          <p class="indicator-unit">{{ item.unidad_medida }}</p>
+        </a>
+      </div>
+    }
+  </div>
+</div>

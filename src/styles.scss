@@ -1,0 +1,182 @@
+/* You can add global styles to this file, and also import other style files */
+
+body {
+    background: url('assets/background.jpeg');
+    background-color: rgba(255,255,255,0.1);
+    background-size: cover;
+    background-blend-mode: overlay;  
+}
+
+.indicators-title {
+  border-radius: 6px;
+  background-color: rgb(39 69 126 / 30%);
+  color: white;
+  font-size: 1.875rem;
+  padding: 0.75rem;
+}
+
+.indicators-page, .historical-page {
+  margin: 2rem auto;
+  max-width: 960px;
+  padding: 0 1rem;
+  text-align: center;
+}
+
+.indicator-card {
+  align-items: center;
+  background-color: rgb(255 255 255 / 85%);
+  border: 1px solid #eee;
+  border-radius: 0.25rem;
+  box-sizing: border-box;
+  box-shadow: 0 0.75rem 3rem rgb(56 65 74 / 8%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 150px;
+  padding: 1rem;
+  transition:
+    transform 0.2s ease-in-out,
+    box-shadow 0.2s ease-in-out;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.indicator-card:hover {
+  box-shadow: 0 4px 17px rgb(0 0 0 / 20%);
+  transform: translateY(-3px);
+}
+
+.indicator-card h2 {
+  color: #585a5a;
+  font-size: 1.125rem;
+  margin: 0 0 1rem;
+  text-transform: capitalize;
+}
+
+.indicator-value {
+  color: #415c8c;
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin: 0;
+}
+
+.indicator-value-negative {
+  color: #e45454;
+}
+
+.indicator-unit {
+  color: #98a6ad;
+  margin: 0.5rem 0 0;
+  text-transform: capitalize;
+}
+
+.chart-wrapper {
+  background-color: rgb(255 255 255 / 90%);
+  border-radius: 0.25rem;
+  height: min(55vh, 420px);
+  min-height: 280px;
+  padding: 1rem;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.chart-wrapper canvas {
+  display: block;
+  max-width: 100%;
+}
+
+.status-message,
+.error-message {
+  background-color: rgb(255 255 255 / 90%);
+  border-radius: 0.25rem;
+  margin: 1rem 0;
+  padding: 1rem;
+}
+
+.loading-state {
+  align-items: center;
+  background-color: rgb(255 255 255 / 90%);
+  border-radius: 0.25rem;
+  color: #27457e;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  margin: 1rem 0;
+  min-height: 180px;
+}
+
+.loading-spinner {
+  animation: spinner-rotate 0.8s linear infinite;
+  border: 4px solid rgb(39 69 126 / 20%);
+  border-radius: 50%;
+  border-top-color: #e74c3c;
+  height: 2rem;
+  width: 2rem;
+}
+
+@keyframes spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-spinner {
+    animation-duration: 1.8s;
+  }
+}
+
+.error-message {
+  color: #b42318;
+}
+
+.back-link {
+  background-color: #e76f51;
+  border: 2px solid #e76f51;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.25rem 0.75rem rgb(20 35 60 / 20%);
+  color: #fff;
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.back-link:hover,
+.back-link:focus-visible {
+  background-color: #c9533b;
+  border-color: #c9533b;
+  box-shadow: 0 0.4rem 1rem rgb(20 35 60 / 28%);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.back-link:focus-visible {
+  outline: 3px solid #243b63;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .historical-page {
+    margin: 1rem auto;
+    padding: 0 0.75rem;
+  }
+
+  .indicators-title {
+    font-size: 1.5rem;
+  }
+
+  .chart-wrapper {
+    height: min(55vh, 360px);
+    min-height: 240px;
+    padding: 0.5rem;
+  }
+}
