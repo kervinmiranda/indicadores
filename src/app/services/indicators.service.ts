@@ -9,6 +9,7 @@ import type { Values } from '../interfaces/values';
 })
 export class IndicatorsService {
   public readonly values = signal<Values[]>([]);
+  public readonly valuesLoading = signal(false);
   public historical: HistoricalValues[] = [];
   private readonly names = [
     'bitcoin',
@@ -29,6 +30,7 @@ export class IndicatorsService {
 
   getValues(): void {
     const url = environment.idicatorsUrl.endpoint;
+    this.valuesLoading.set(true);
     this.http.get<Record<string, Values>>(url).subscribe({
       next: (data) => {
         this.values.set(
@@ -36,9 +38,11 @@ export class IndicatorsService {
             .map((name) => data[name])
             .filter((value): value is Values => value !== undefined),
         );
+        this.valuesLoading.set(false);
       },
       error: (error: unknown) => {
         console.error('Unable to read indicator data', error);
+        this.valuesLoading.set(false);
       },
     });
   }
